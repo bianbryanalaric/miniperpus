@@ -1,102 +1,170 @@
-# PERPUSMINI - Aplikasi Perpustakaan Mini
 KAPASITAS = 10
 daftar_buku = []
-id_berikutnya = 1
+nomor_berikutnya = 1
 
-def cari_buku(id_buku):
-    for i, buku in enumerate(daftar_buku):
-        if buku["id"] == id_buku:
+
+def cari_buku(nomor):
+    for i in range(len(daftar_buku)):
+        if daftar_buku[i]["nomor"] == nomor:
             return i
     return -1
 
-def input_id():
-    try:
-        return int(input("Masukkan ID buku: "))
-    except ValueError:
-        print("ID harus berupa angka.")
-        return None
+
+def input_angka(pesan):
+    while True:
+        try:
+            angka = int(input(pesan))
+            return angka
+        except ValueError:
+            print("Masukkan angka yang benar!")
+
 
 def tambah_buku():
-    global id_berikutnya
+    global nomor_berikutnya
+
     if len(daftar_buku) >= KAPASITAS:
-        print("Kapasitas penuh. Maksimal 10 buku."); return
-    judul = input("Judul buku: ").strip()
-    penulis = input("Nama penulis: ").strip()
-    if not judul or not penulis:
-        print("Judul dan penulis tidak boleh kosong."); return
-    daftar_buku.append({"id": id_berikutnya, "judul": judul,
-                        "penulis": penulis, "status": "Tersedia"})
-    print(f"Buku berhasil ditambahkan. ID: {id_berikutnya}")
-    id_berikutnya += 1
+        print("Kapasitas buku sudah penuh!")
+        return
+
+    judul = input("Masukkan judul buku: ")
+    penulis = input("Masukkan nama penulis: ")
+
+    if judul == "" or penulis == "":
+        print("Judul dan penulis tidak boleh kosong!")
+        return
+
+    buku = {
+        "nomor": nomor_berikutnya,
+        "judul": judul,
+        "penulis": penulis,
+        "status": "Tersedia"
+    }
+
+    daftar_buku.append(buku)
+
+    print("Buku berhasil ditambahkan!")
+    print("Nomor buku:", nomor_berikutnya)
+
+    nomor_berikutnya += 1
+
 
 def tampilkan_buku():
-    if not daftar_buku:
-        print("Belum ada data buku."); return
-    print("\\nID | JUDUL | PENULIS | STATUS")
-    for b in daftar_buku:
-        print(f'{b["id"]} | {b["judul"]} | {b["penulis"]} | {b["status"]}')
+    if len(daftar_buku) == 0:
+        print("Belum ada data buku.")
+        return
+
+    print("\n========== DAFTAR BUKU ==========")
+
+    for buku in daftar_buku:
+        print("Nomor   :", buku["nomor"])
+        print("Judul   :", buku["judul"])
+        print("Penulis :", buku["penulis"])
+        print("Status  :", buku["status"])
+        print("---------------------------------")
+
 
 def ubah_buku():
-    id_buku = input_id()
-    if id_buku is None: return
-    i = cari_buku(id_buku)
-    if i == -1:
-        print("Buku tidak ditemukan."); return
-    judul = input("Judul baru: ").strip()
-    penulis = input("Penulis baru: ").strip()
-    if not judul or not penulis:
-        print("Data tidak boleh kosong."); return
-    daftar_buku[i]["judul"] = judul
-    daftar_buku[i]["penulis"] = penulis
-    print("Data diubah. Status buku tetap.")
+    nomor = input_angka("Masukkan nomor buku: ")
+    posisi = cari_buku(nomor)
+
+    if posisi == -1:
+        print("Buku tidak ditemukan!")
+        return
+
+    judul_baru = input("Masukkan judul baru: ")
+    penulis_baru = input("Masukkan penulis baru: ")
+
+    if judul_baru == "" or penulis_baru == "":
+        print("Data tidak boleh kosong!")
+        return
+
+    daftar_buku[posisi]["judul"] = judul_baru
+    daftar_buku[posisi]["penulis"] = penulis_baru
+
+    print("Data buku berhasil diubah!")
+    print("Status buku tetap sama.")
+
 
 def hapus_buku():
-    id_buku = input_id()
-    if id_buku is None: return
-    i = cari_buku(id_buku)
-    if i == -1: print("Buku tidak ditemukan.")
-    elif daftar_buku[i]["status"] == "Dipinjam":
-        print("Buku Dipinjam tidak boleh dihapus.")
+    nomor = input_angka("Masukkan nomor buku: ")
+    posisi = cari_buku(nomor)
+
+    if posisi == -1:
+        print("Buku tidak ditemukan!")
+
+    elif daftar_buku[posisi]["status"] == "Dipinjam":
+        print("Buku sedang dipinjam, tidak bisa dihapus!")
+
     else:
-        daftar_buku.pop(i); print("Buku berhasil dihapus.")
+        del daftar_buku[posisi]
+        print("Buku berhasil dihapus!")
+
 
 def pinjam_buku():
-    id_buku = input_id()
-    if id_buku is None: return
-    i = cari_buku(id_buku)
-    if i == -1: print("Buku tidak ditemukan.")
-    elif daftar_buku[i]["status"] == "Dipinjam":
-        print("Buku sedang dipinjam.")
+    nomor = input_angka("Masukkan nomor buku: ")
+    posisi = cari_buku(nomor)
+
+    if posisi == -1:
+        print("Buku tidak ditemukan!")
+
+    elif daftar_buku[posisi]["status"] == "Dipinjam":
+        print("Buku sedang dipinjam!")
+
     else:
-        daftar_buku[i]["status"] = "Dipinjam"
-        print("Peminjaman berhasil.")
+        daftar_buku[posisi]["status"] = "Dipinjam"
+        print("Buku berhasil dipinjam!")
+
 
 def kembalikan_buku():
-    id_buku = input_id()
-    if id_buku is None: return
-    i = cari_buku(id_buku)
-    if i == -1: print("Buku tidak ditemukan.")
-    elif daftar_buku[i]["status"] == "Tersedia":
-        print("Buku tidak sedang dipinjam.")
+    nomor = input_angka("Masukkan nomor buku: ")
+    posisi = cari_buku(nomor)
+
+    if posisi == -1:
+        print("Buku tidak ditemukan!")
+
+    elif daftar_buku[posisi]["status"] == "Tersedia":
+        print("Buku tidak sedang dipinjam!")
+
     else:
-        daftar_buku[i]["status"] = "Tersedia"
-        print("Pengembalian berhasil.")
+        daftar_buku[posisi]["status"] = "Tersedia"
+        print("Buku berhasil dikembalikan!")
+
+
+def tampilkan_menu():
+    print("\n========== PERPUSMINI ==========")
+    print("1. Tambah Data Buku")
+    print("2. Tampilkan Data Buku")
+    print("3. Ubah Data Buku")
+    print("4. Hapus Data Buku")
+    print("5. Pinjam Buku")
+    print("6. Kembalikan Buku")
+    print("0. Keluar")
+    print("================================")
+
 
 def main():
     while True:
-        print("\\n===== PERPUSMINI =====")
-        print("1 Tambah | 2 Tampilkan | 3 Ubah | 4 Hapus")
-        print("5 Pinjam | 6 Kembalikan | 0 Keluar")
-        p = input("Pilih menu: ").strip()
-        if p == "1": tambah_buku()
-        elif p == "2": tampilkan_buku()
-        elif p == "3": ubah_buku()
-        elif p == "4": hapus_buku()
-        elif p == "5": pinjam_buku()
-        elif p == "6": kembalikan_buku()
-        elif p == "0":
-            print("Terima kasih telah menggunakan PerpusMini."); break
-        else: print("Pilihan tidak valid.")
+        tampilkan_menu()
+        pilihan = input_angka("Pilih menu: ")
+
+        if pilihan == 1:
+            tambah_buku()
+        elif pilihan == 2:
+            tampilkan_buku()
+        elif pilihan == 3:
+            ubah_buku()
+        elif pilihan == 4:
+            hapus_buku()
+        elif pilihan == 5:
+            pinjam_buku()
+        elif pilihan == 6:
+            kembalikan_buku()
+        elif pilihan == 0:
+            print("Terima kasih telah menggunakan PerpusMini!")
+            break
+        else:
+            print("Pilihan tidak tersedia!")
+
 
 if __name__ == "__main__":
     main()
