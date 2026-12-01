@@ -1,0 +1,39 @@
+@startuml
+left to right direction
+actor "Petugas Perpustakaan" as P
+rectangle PerpusMini {
+usecase "Tambah buku" as A
+usecase "Tampilkan daftar buku" as B
+usecase "Cari buku" as C
+usecase "Ubah data buku" as D
+usecase "Hapus data buku" as E
+usecase "Peminjaman buku" as F
+usecase "Pengembalian buku" as G
+usecase "Lihat status buku" as H
+usecase "Validasi data" as I
+usecase "Buka aplikasi" as J
+usecase "Lihat menu utama" as K
+usecase "Keluar aplikasi" as L
+usecase "Peringatan buku dipinjam" as M
+usecase "Peringatan buku tidak tersedia" as N
+}
+P --> A
+P --> B
+P --> D
+P --> E
+P --> F
+P --> G
+P --> H
+P --> J
+P --> K
+P --> L
+A ..> I : <<include>>
+D ..> C : <<include>>
+E ..> C : <<include>>
+F ..> C : <<include>>
+G ..> C : <<include>>
+F ..> H : <<include>>
+G ..> H : <<include>>
+M ..> E : <<extend>>
+N ..> F : <<extend>>
+@enduml
