@@ -1,0 +1,21 @@
+## Mockup
+
+### 1. Beranda
+![Mockup Beranda](mockup/01-beranda.png)
+*Keterangan: Menampilkan ringkasan data buku, akses cepat, dan aktivitas terbaru.*
+
+### 2. Tambah Data Buku
+![Mockup Tambah Data Buku](mockup/02-tambah-buku.png)
+*Keterangan: Form input judul dan penulis buku baru beserta tombol simpan atau batal.*
+
+### 3. Ubah Data Buku
+![Mockup Ubah Data Buku](mockup/03-ubah-buku.png)
+*Keterangan: Form pengubahan judul atau penulis berdasarkan ID buku.*
+
+### 4. Hapus Data Buku
+![Mockup Hapus Data Buku](mockup/04-hapus-buku.png)
+*Keterangan: Konfirmasi penghapusan data buku sebelum dihapus permanen.*
+
+### 5. Peminjaman dan Pengembalian
+![Mockup Peminjaman dan Pengembalian](mockup/05-peminjaman-pengembalian.png)
+*Keterangan: Halaman pengelolaan status peminjaman dan pengembalian buku.*
